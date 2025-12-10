@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Pastelería</title>
+  <style>
+    :root {
+      --bg: #f4f5fb;
+      --card-bg: #ffffff;
+      --primary: #4f46e5;
+      --primary-light: #6366f1;
+      --accent: #ec4899;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    main {
+      padding: 1.5rem 2rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .muted {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #f9fafb;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .field { margin-bottom: 0.4rem; }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+      background: var(--primary);
+      color: #fff;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+      background: var(--primary-light);
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+      box-shadow: none;
+    }
+
+    button.secondary:hover { background: #d1d5db; }
+
+    button.danger { background: #dc2626; }
+    button.danger:hover { background: #b91c1c; }
+
+    #resultado {
+      white-space: pre-wrap;
+      background: #0b1120;
+      color: #e5e7eb;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #1e293b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+      max-height: 500px;
+      overflow: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Mi Pastelería</h1>
+  <p>Consulta tu base de datos de manera sencilla y al instante.</p>
+</header>
+
+<main>
+  <div class="layout">
+    <!-- Panel de control -->
+    <section class="card">
+      <h2>Operaciones</h2>
+      <p class="muted">
+        Elige la entidad, rellena los campos y usa los botones para ejecutar operaciones
+        sobre tus consultas . Para <strong>actualizar</strong> y <strong>eliminar</strong> se usa el ID y solo funciona en Cliente y Proveedores.
+      </p>
+
+      <div class="row">
+        <div class="field">
+          <label for="recurso">Entidad</label>
+          <select id="recurso" onchange="renderForm()">
+            <option value="clientes">Clientes</option>
+            <option value="proveedores">Proveedores</option>
+            <option value="ingredientes">Ingredientes</option>
+            <option value="pasteles">Pasteles</option>
+            <option value="recetas">Recetas (detalle)</option>
+            <option value="ventas">Ventas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="idRegistro">ID registro
+            <span class="badge">consultar / actualizar / eliminar</span>
+          </label>
+          <input type="number" id="idRegistro" placeholder="Ej: 1">
+        </div>
+      </div>
+
+      <div id="formFields"></div>
+
+      <div class="buttons">
+        <button type="button" class="secondary" onclick="listar()">Listar todos</button>
+        <button type="button" class="secondary" onclick="consultarUno()">Consultar uno</button>
+        <button type="button" onclick="insertar()">Insertar</button>
+        <button type="button" onclick="actualizar()">Actualizar</button>
+        <button type="button" class="danger" onclick="eliminar()">Eliminar</button>
+      </div>
+
+      <!-- <p class="hint">
+        Rutas usadas:
+        <code>GET /{recurso}/todos</code>,
+        <code>GET /{recurso}/consultar/:id</code>,
+        <code>POST /{recurso}/crear</code>,
+        <code>PUT /{recurso}/actualizar/:id</code>,
+        <code>DELETE /{recurso}/eliminar/:id</code>.
+        Si algún recurso no tiene cierta operación, la página te avisará.
+      </p> -->
+    </section>
+
+    <!-- Panel de resultado -->
+    <section class="card">
+      <h2>Respuesta de la consulta</h2>
+      <p class="muted">Aquí se mostrará el JSON que responde tu backend.</p>
+      <div id="resultado">{ "info": "Ejecuta alguna operación para ver la respuesta..." }</div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Si index.html lo sirve tu Node (puerto 9800), usamos rutas relativas.
+  // Si quisieras llamar directo al FastAPI, pon aquí "http://localhost:8900".
+  const baseUrl = "";
+
+  // Esquema de campos por recurso
+  const schemas = {
+    clientes: {
+      title: "Datos de cliente",
+      fields: [
+        { name: "nombre",    label: "Nombre",            type: "text",   required: true },
+        { name: "paterno",   label: "Apellido paterno",  type: "text",   required: true },
+        { name: "materno",   label: "Apellido materno",  type: "text" },
+        { name: "correo",    label: "Correo",            type: "email" },
+        { name: "telefono",  label: "Teléfono",          type: "text" },
+        { name: "calle",     label: "Calle",             type: "text" },
+        { name: "num_ext",   label: "Número exterior",   type: "text" },
+        { name: "num_int",   label: "Número interior",   type: "text" },
+        { name: "colonia",   label: "Colonia",           type: "text" },
+        { name: "cp",        label: "Código postal",     type: "text" },
+        { name: "ciudad",    label: "Ciudad",            type: "text" }
+      ]
+    },
+    proveedores: {
+      title: "Datos de proveedor",
+      fields: [
+        { name: "nombre",    label: "Nombre",            type: "text",   required: true },
+        { name: "paterno",   label: "Apellido paterno",  type: "text",   required: true },
+        { name: "materno",   label: "Apellido materno",  type: "text" },
+        { name: "correo",    label: "Correo",            type: "email" },
+        { name: "telefono",  label: "Teléfono",          type: "text" },
+        { name: "calle",     label: "Calle",             type: "text" },
+        { name: "num_ext",   label: "Número exterior",   type: "text" },
+        { name: "num_int",   label: "Número interior",   type: "text" },
+        { name: "colonia",   label: "Colonia",           type: "text" },
+        { name: "cp",        label: "Código postal",     type: "text" },
+        { name: "ciudad",    label: "Ciudad",            type: "text" }
+      ]
+    },
+    ingredientes: {
+      title: "Datos de ingrediente",
+      fields: [
+        { name: "nombre",        label: "Nombre",              type: "text",   required: true },
+        { name: "unidad_medida", label: "Unidad medida (kg...)",type: "text",  required: true },
+        { name: "id_proveedor",  label: "ID proveedor",        type: "number", required: true }
+      ]
+    },
+    pasteles: {
+      title: "Datos de pastel",
+      fields: [
+        { name: "nombre",    label: "Nombre",        type: "text",   required: true },
+        { name: "precio_kg", label: "Precio por kg", type: "number", step: "0.01", required: true }
+      ]
+    },
+    recetas: {
+      title: "Consulta de receta (detalle con ingredientes)",
+      fields: [
+        { name: "id_receta", label: "ID receta (para consultar)", type: "number", required: true }
+      ]
+    },
+    ventas: {
+      title: "Datos de venta (para crear si tienes endpoint o editar)",
+      fields: [
+        { name: "fecha",       label: "Fecha (YYYY-MM-DD HH:MM:SS)", type: "text" },
+        { name: "id_cliente",  label: "ID cliente",       type: "number" },
+        { name: "id_pastel",   label: "ID pastel",        type: "number" },
+        { name: "cantidad_kg", label: "Cantidad kg",      type: "number", step: "0.01" },
+        { name: "total",       label: "Total",            type: "number", step: "0.01" }
+      ]
+    }
+  };
+
+  // Config de endpoints por recurso / operación (frente al servidor Node)
+  const apiConfig = {
+    clientes: {
+      list:   ()        => `/clientes/todos`,
+      get:    (id)      => `/clientes/consultar/${id}`,
+      create: ()        => `/clientes/crear`,
+      update: (id)      => `/clientes/actualizar/${id}`,
+      delete: (id)      => `/clientes/eliminar/${id}`
+    },
+    proveedores: {
+      list:   ()        => `/proveedores/todos`,
+      get:    (id)      => `/proveedores/consultar/${id}`,
+      create: ()        => `/proveedores/crear`,
+      update: (id)      => `/proveedores/actualizar/${id}`,
+      delete: (id)      => `/proveedores/eliminar/${id}`
+    },
+    ingredientes: {
+      list:   ()        => `/ingredientes/todos`,
+      get:    (id)      => `/ingredientes/consultar/${id}`,
+      create: ()        => `/ingredientes/crear`,
+      update: (id)      => `/ingredientes/actualizar/${id}`,
+      delete: (id)      => `/ingredientes/eliminar/${id}`
+    },
+    pasteles: {
+      list:   ()        => `/pasteles/todos`,
+      get:    (id)      => `/pasteles/consultar/${id}`,
+      create: ()        => `/pasteles/crear`,
+      update: (id)      => `/pasteles/actualizar/${id}`,
+      delete: (id)      => `/pasteles/eliminar/${id}`
+    },
+    recetas: {
+      // según tu FastAPI: solo GET /recetas/consultar/{id_receta}
+      get:    (id)      => `/recetas/consultar/${id}`
+      // si más adelante creas /todos, /crear, etc., los agregas aquí
+    },
+    ventas: {
+      list:   ()        => `/ventas/todos`,
+      get:    (id)      => `/ventas/consultar/${id}`
+      // si tienes crear/actualizar/eliminar, añádelos:
+      // create: () => `/ventas/crear`, ...
+    }
+  };
+
+  function renderForm() {
+    const recurso = document.getElementById("recurso").value;
+    const schema = schemas[recurso];
+    const container = document.getElementById("formFields");
+
+    if (!schema) {
+      container.innerHTML = "";
+      return;
+    }
+
+    let html = `<h3 style="margin-top:0.5rem;margin-bottom:0.5rem;">${schema.title}</h3>`;
+    html += `<div class="row">`;
+
+    schema.fields.forEach(field => {
+      const inputId = `field-${recurso}-${field.name}`;
+      html += `<div class="field">`;
+      html += `<label for="${inputId}">${field.label}${field.required ? " *" : ""}</label>`;
+      if (field.type === "textarea") {
+        html += `<textarea id="${inputId}" placeholder="${field.label}"></textarea>`;
+      } else {
+        const extraAttrs = [];
+        if (field.step) extraAttrs.push(`step="${field.step}"`);
+        html += `<input id="${inputId}" type="${field.type}" ${extraAttrs.join(" ")} placeholder="${field.label}">`;
+      }
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+    container.innerHTML = html;
+  }
+
+  function mostrarResultado(data) {
+    const div = document.getElementById("resultado");
+    div.textContent = JSON.stringify(data, null, 2);
+  }
+
+  function getRecursoSeleccionado() {
+    return document.getElementById("recurso").value;
+  }
+
+  function getId() {
+    const val = document.getElementById("idRegistro").value;
+    if (!val) return null;
+    return parseInt(val, 10);
+  }
+
+  function collectFormData() {
+    const recurso = getRecursoSeleccionado();
+    const schema = schemas[recurso];
+    if (!schema) return null;
+
+    const data = {};
+    schema.fields.forEach(field => {
+      const inputId = `field-${recurso}-${field.name}`;
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const raw = el.value;
+      if (raw === "") return;
+      data[field.name] = raw;
+    });
+    return data;
+  }
+
+  async function parseResponse(resp) {
+    const contentType = resp.headers.get("content-type") || "";
+    const text = await resp.text();
+
+    if (contentType.includes("application/json")) {
+      try {
+        return JSON.parse(text);
+      } catch {
+        return { error: "JSON inválido recibido", raw: text };
+      }
+    }
+    return { error: "Respuesta no es JSON", raw: text };
+  }
+
+  async function callApi(op) {
+    const recurso = getRecursoSeleccionado();
+    const config = apiConfig[recurso];
+
+    if (!config || !config[op]) {
+      alert(`La operación "${op}" no está configurada para el recurso "${recurso}".`);
+      return;
+    }
+
+    let id = getId();
+    const body = (op === "create" || op === "update") ? collectFormData() : null;
+
+    if ((op === "get" || op === "update" || op === "delete") && !id) {
+      alert("Necesitas especificar un ID.");
+      return;
+    }
+
+    const relUrl = (op === "list" || op === "create") ? config[op]() : config[op](id);
+    const url = baseUrl + relUrl;
+
+    let method = "GET";
+    if (op === "create") method = "POST";
+    if (op === "update") method = "PUT";
+    if (op === "delete") method = "DELETE";
+
+    const fetchOpts = { method };
+    if (body) {
+      fetchOpts.headers = { "Content-Type": "application/json" };
+      fetchOpts.body = JSON.stringify(body);
+    }
+
+    try {
+      const resp = await fetch(url, fetchOpts);
+      const data = await parseResponse(resp);
+      mostrarResultado(data);
+    } catch (err) {
+      mostrarResultado({ error: String(err) });
+    }
+  }
+
+  async function listar()    { await callApi("list"); }
+  async function consultarUno() { await callApi("get"); }
+  async function insertar()  { await callApi("create"); }
+  async function actualizar(){ await callApi("update"); }
+  async function eliminar()  { await callApi("delete"); }
+
+  // Render inicial
+  renderForm();
+</script>
+</body>
+</html>

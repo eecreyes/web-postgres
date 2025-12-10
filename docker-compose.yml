@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: mi_pasteleria
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_container
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: rodriguezflores.angelisaias@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: Dinamita
+    ports:
+      - "8001:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  backend:
+    build: ./app/backend
+    container_name: backend_container
+    restart: always
+    ports:
+      - "8900:8900"
+    depends_on:
+      - postgres
+    volumes:
+      - ./app/backend:/app
+
+  frontend:
+    build: ./app/frontend
+    container_name: frontend_container
+    restart: always
+    ports:
+      - "9800:9800"
+    depends_on:
+      - backend
+    # volumes:
+    #   - ./app/frontend:/app
+
+volumes:
+  postgres_data:
+  pgadmin_data:
